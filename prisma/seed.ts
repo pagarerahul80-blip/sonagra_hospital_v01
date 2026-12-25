@@ -1,12 +1,10 @@
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { prisma } from "../src/lib/prisma";
 import {
   VERIFIED_DEPARTMENTS,
   VERIFIED_DOCTORS,
   VERIFIED_HOSPITAL_SETTINGS,
 } from "../src/server/verified-hospital-data";
-
-const prisma = new PrismaClient();
 
 async function main() {
   const permissions = [
