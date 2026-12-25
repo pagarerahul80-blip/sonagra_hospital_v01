@@ -1,0 +1,267 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONTACTED
+  CONFIRMED
+  RESCHEDULED
+  CANCELLED
+  COMPLETED
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  INTERNAL
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique // e.g., SUPER_ADMIN, HOSPITAL_ADMIN, RECEPTION_STAFF, CONTENT_EDITOR
+  description String?
+  users       User[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  code        String           @unique // e.g., appointments:write, content:publish, users:manage
+  description String?
+  roles       RolePermission[]
+  createdAt   DateTime         @default(now())
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id                  String        @id @default(cuid())
+  email               String        @unique
+  name                String
+  passwordHash        String
+  isActive            Boolean       @default(true)
+  roleId              String
+  role                Role          @relation(fields: [roleId], references: [id])
+  reviewedAppointments Appointment[] @relation("AppointmentReviewer")
+  assignedEnquiries   Enquiry[]     @relation("EnquiryAssignee")
+  activityLogs        ActivityLog[]
+  lastLoginAt         DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([roleId])
+}
+
+model Department {
+  id           String        @id @default(cuid())
+  name         String
+  slug         String        @unique
+  summary      String?
+  description  String?
+  imageUrl     String?
+  isPublished  Boolean       @default(false)
+  displayOrder Int           @default(0)
+  services     Service[]
+  doctors      Doctor[]
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([isPublished, displayOrder])
+}
+
+model Service {
+  id           String     @id @default(cuid())
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  name         String
+  slug         String     @unique
+  description  String?
+  imageUrl     String?
+  isPublished  Boolean    @default(false)
+  displayOrder Int        @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([departmentId, isPublished])
+}
+
+model Doctor {
+  id             String        @id @default(cuid())
+  departmentId   String?
+  department     Department?   @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  name           String
+  slug           String        @unique
+  qualifications String
+  specialisation String
+  experienceText String?
+  availability   String?
+  bio            String?
+  imageUrl       String?
+  isPublished    Boolean       @default(false)
+  displayOrder   Int           @default(0)
+  appointments   Appointment[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([isPublished, displayOrder])
+}
+
+model Facility {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  category     String   // e.g. Infrastructure, Rooms, Diagnostics, Amenities
+  description  String?
+  imageUrl     String?
+  hotspotKey   String?  // Links to 3D interactive hotspot if applicable
+  isPublished  Boolean  @default(false)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, category])
+}
+
+model Appointment {
+  id              String            @id @default(cuid())
+  referenceCode   String            @unique
+  patientName     String
+  phone           String
+  email           String?
+  departmentId    String?
+  department      Department?       @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  doctorId        String?
+  doctor          Doctor?           @relation(fields: [doctorId], references: [id], onDelete: SetNull)
+  preferredDate   String
+  preferredTime   String
+  reason          String?
+  consentAccepted Boolean           @default(false)
+  status          AppointmentStatus @default(PENDING)
+  idempotencyKey  String            @unique
+  staffNotes      String?
+  reviewedById    String?
+  reviewedBy      User?             @relation("AppointmentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone, preferredDate])
+}
+
+model Enquiry {
+  id            String        @id @default(cuid())
+  referenceCode String        @unique
+  name          String
+  phone         String
+  email         String?
+  subject       String
+  message       String
+  status        EnquiryStatus @default(NEW)
+  assignedToId  String?
+  assignedTo    User?         @relation("EnquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  staffNotes    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([assignedToId])
+}
+
+model Media {
+  id          String   @id @default(cuid())
+  title       String
+  url         String
+  altText     String?
+  category    String   // exterior, interior, doctor, facility, 3d-model
+  mimeType    String
+  sizeBytes   Int      @default(0)
+  licenseInfo String?
+  isApproved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model WebsitePage {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  subtitle    String?
+  contentJson Json
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Notification {
+  id                String              @id @default(cuid())
+  channel           NotificationChannel
+  recipient         String
+  subject           String?
+  body              String
+  status            NotificationStatus  @default(PENDING)
+  errorMessage      String?
+  attempts          Int                 @default(0)
+  relatedEntityType String?
+  relatedEntityId   String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  actorId     String?
+  actor       User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action      String
+  entityType  String
+  entityId    String?
+  detailsJson Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model HospitalSettings {
+  id                 String   @id @default("default")
+  hospitalName       String
+  tagline            String?
+  address            String
+  phone              String
+  email              String?
+  operatingHoursJson Json
+  emergencyNotice    String?
+  mapQuery           String?
+  updatedAt          DateTime @updatedAt
+}

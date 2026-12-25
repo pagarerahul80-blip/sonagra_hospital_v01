@@ -1,0 +1,10 @@
+asset_id,filename,format,source,licence,commercial_use,attribution,section,poly_count,texture_size_mb,animation,optimised_filename,status,review_notes
+IMG-001,doctors-board.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Doctors & Departments,N/A,0.1,No,doctors-board.jpg,approved,Official doctor & timing board photographed at hospital
+IMG-002,hospital-exterior.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Home & About & 3D Reference,N/A,0.1,No,hospital-exterior.jpg,approved,Actual Shiv Plaza exterior with Dr. Sonagra banner
+IMG-003,hospital-signboard.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,About & Contact,N/A,0.1,No,hospital-signboard.jpg,approved,Official Dr. Sonagra Medical & Surgical Centre signboard and S emblem
+IMG-004,dept-orthopaedics.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Clinical Departments,N/A,0.1,No,dept-orthopaedics.jpg,approved,Department of Orthopaedic Surgery consultation visual
+IMG-005,dept-gynaecology.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Clinical Departments,N/A,0.1,No,dept-gynaecology.jpg,approved,Department of Gynecology & Obstetrics consultation visual
+IMG-006,dept-paediatrics.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Clinical Departments,N/A,0.1,No,dept-paediatrics.jpg,approved,Department of Paediatrics & Paediatric Surgery consultation visual
+IMG-007,dept-neurology.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Clinical Departments,N/A,0.1,No,dept-neurology.jpg,approved,Department of Neurology & Neurosurgery consultation visual
+IMG-008,dept-oncology.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Clinical Departments,N/A,0.1,No,dept-oncology.jpg,approved,Department of Oncology & Onco Surgery consultation visual
+IMG-009,dept-laparoscopic-surgery.jpg,JPEG,Hospital owner upload,Hospital-owned,Yes,None,Clinical Departments,N/A,0.1,No,dept-laparoscopic-surgery.jpg,approved,Department of Laparoscopic & General Surgery consultation visual

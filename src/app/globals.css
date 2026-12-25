@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #092238;
+  --blue: #176b87;
+  --teal: #29a9a1;
+  --ink: #172b3a;
+  --muted: #5e7180;
+  --paper: #f4f8fa;
+  --line: #dce6eb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
