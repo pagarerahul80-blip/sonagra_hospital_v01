@@ -28,50 +28,50 @@ export default async function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#071b2b] via-[#092238] to-[#12445c] text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
-          <div className="relative overflow-hidden rounded-2xl p-2 sm:p-4 lg:col-span-6">
-            {/* Doctors Team Visual Behind Hero Text */}
+          <div className="relative flex min-h-[430px] flex-col justify-end overflow-hidden rounded-2xl border border-white/10 p-5 sm:min-h-[500px] sm:p-8 lg:col-span-6">
+            {/* Solid, Prominent Doctors Team Visual Behind Hero Text */}
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-2xl">
               <Image
                 src="/images/hospital/hero-doctors-team.jpg"
                 alt="Doctors and surgical team at Dr. Sonagra Medical & Surgical Centre"
                 fill
                 priority
-                className="object-cover object-top opacity-35 mix-blend-luminosity"
+                className="scale-105 object-cover object-top opacity-100"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071b2b] via-[#092238]/65 to-[#071b2b]/80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071b2b] via-[#071b2b]/75 via-45% to-transparent" />
             </div>
 
-            <div className="relative z-10">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#a9e4df] backdrop-blur-sm">
+            <div className="relative z-10 pt-36 sm:pt-44">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#071b2b]/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#a9e4df] backdrop-blur-sm">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Ghatkopar West, Mumbai
               </span>
-              <h1 className="mt-4 text-3xl font-bold tracking-tight text-white drop-shadow-sm sm:text-5xl">
+              <h1 className="mt-3 text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl lg:text-4xl">
                 {settings.hospitalName}
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e5f2f7] sm:text-lg">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#e5f2f7] sm:text-base">
                 {settings.tagline}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href="/appointment"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#29a9a1] px-5 py-3 text-sm font-semibold text-[#071b2b] shadow-lg transition hover:bg-[#34bfb6]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#29a9a1] px-4 py-2.5 text-xs font-semibold text-[#071b2b] shadow-lg transition hover:bg-[#34bfb6] sm:text-sm"
                 >
                   <CalendarCheck className="h-4 w-4" />
                   Request Appointment
                 </Link>
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-[#092238]/60 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-[#071b2b]/75 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/15 sm:text-sm"
                 >
                   <Phone className="h-4 w-4 text-[#a9e4df]" />
                   Call {settings.phone}
                 </a>
               </div>
 
-              <div className="mt-8 flex items-start gap-2.5 text-sm text-[#c8dce6]">
+              <div className="mt-5 flex items-start gap-2 text-xs text-[#d3e4ec] sm:text-sm">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#29a9a1]" />
                 <span>{settings.address}</span>
               </div>
